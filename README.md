@@ -27,5 +27,11 @@ Workflow `.github/workflows/patched-release.yml` раз в сутки (02:41 UTC
   в `/data/adb/rezygisk/state.json`. Из-за неё JSON невалиден, и WebUI показывает
   «Unknown» ([issue #9](https://github.com/rrr333nnn333/BreZygisk/issues/9)).
 
+- `0002-wait-zygote-before-monitor-exit.patch` — `service.sh` автора выключает
+  монитор (`ctl exit`) в начале загрузки, иногда раньше, чем тот запишет в `state.json`,
+  что Zygote заражён. Тогда остаётся `"zygote": {"64": 0}`, и WebUI показывает
+  «Не работает», хотя Zygisk работает. Патч ждёт до 30 секунд, пока в `state.json`
+  появится `"64": 1`, и только потом выключает монитор.
+
 Новый патч: положить файл `NNNN-название.patch` (формат `git diff` от корня
 репозитория автора) в `patches/`.
