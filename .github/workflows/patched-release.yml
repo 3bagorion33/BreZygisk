@@ -7,6 +7,12 @@ name: Patched release
 on:
   schedule:
     - cron: "41 2 * * *" # daily, 02:41 UTC
+  # INFO: Changing a patch or this workflow rebuilds the latest tag.
+  push:
+    branches: [ patched ]
+    paths:
+      - "patches/**"
+      - ".github/workflows/patched-release.yml"
   workflow_dispatch:
     inputs:
       tag:
@@ -60,7 +66,7 @@ jobs:
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
           if gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            if [ "${{ inputs.force }}" = "true" ]; then
+            if [ "${{ inputs.force || github.event_name == 'push' }}" = "true" ]; then
               echo "Release $RELEASE_TAG exists, rebuilding (force)."
               echo "skip=false" >> "$GITHUB_OUTPUT"
             else

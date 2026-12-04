@@ -18,8 +18,8 @@ Workflow `.github/workflows/patched-release.yml` раз в сутки (02:41 UTC
    - `versionCode` — на «код автора × 10 + 1», чтобы сборка считалась новее авторской.
 4. Собирает модуль, публикует релиз `<тег>-fix` и обновляет `update.json`.
 
-Запустить вручную: Actions → Patched release → Run workflow. Можно указать тег и
-включить `force`, чтобы пересобрать уже существующий релиз.
+Запустить вручную: Actions → Patched release → Run workflow (можно указать тег и
+включить `force`). Изменение патча или workflow в этой ветке тоже пересобирает последний тег.
 
 ## Патчи
 
