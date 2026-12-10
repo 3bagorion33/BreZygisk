@@ -131,7 +131,12 @@ jobs:
 
           # INFO: Always higher than the author's versionCode, so the manager
           #         treats the patched build as newer than the original one.
-          CODE=$((UP_CODE * 10 + 1))
+          #         The last digit is the number of patches (1-9), so adding a
+          #         patch also makes the manager offer the rebuilt release.
+          PATCHES=$(ls ../self/patches/*.patch 2> /dev/null | wc -l)
+          [ "$PATCHES" -lt 1 ] && PATCHES=1
+          [ "$PATCHES" -gt 9 ] && PATCHES=9
+          CODE=$((UP_CODE * 10 + PATCHES))
           UPDATE_JSON="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/${{ github.ref_name }}/update.json"
 
           sed -i -e "s/^versionCode=.*/versionCode=$CODE/" \
