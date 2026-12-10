@@ -869,11 +869,16 @@ index 0000000..33c48a7
 \ No newline at end of file
 diff --git a/webroot/css/index.css b/webroot/css/index.css
 new file mode 100644
-index 0000000..57fbe13
+index 0000000..a171de1
 --- /dev/null
 +++ b/webroot/css/index.css
-@@ -0,0 +1,257 @@
+@@ -0,0 +1,260 @@
++@import url('https://mui.kernelsu.org/internal/insets.css');
++
 +:root {
++	--top-inset: var(--window-inset-top, 0px);
++	--bottom-inset: var(--window-inset-bottom, 0px);
++
 +  --background: #141414;
 +  --font: #fff;
 +  --desc: #c9c9c9;
@@ -902,11 +907,9 @@ index 0000000..57fbe13
 +
 +body {
 +  margin: 0;
++	padding-top: var(--top-inset);
++	padding-bottom: calc(var(--bottom-inset) + 32px);
 +  overscroll-behavior: none;
-+
-+  /* INFO: WebUI X insets */
-+  padding-top: var(--window-inset-top);
-+  padding-bottom: var(--window-inset-bottom);
 +}
 +
 +a {
@@ -927,7 +930,7 @@ index 0000000..57fbe13
 +
 +.panel {
 +  display: block;
-+  animation: fade-in 0.2s;
++  animation: fade-in 0.1s;
 +  margin-bottom: 120px;
 +}
 +
@@ -1064,7 +1067,7 @@ index 0000000..57fbe13
 +}
 +
 +.page_loader_main_push {
-+  animation: pageLoaderMainPush 400ms cubic-bezier(0.2, 0, 0, 1) both;
++  animation: pageLoaderMainPush 100ms cubic-bezier(0.2, 0, 0, 1) both;
 +}
 +
 +.page_loader_mini_layer {
@@ -1078,11 +1081,11 @@ index 0000000..57fbe13
 +}
 +
 +.page_loader_mini_in {
-+  animation: pageLoaderMiniIn 240ms cubic-bezier(0.2, 1, 0.3, 1);
++  animation: pageLoaderMiniIn 100ms cubic-bezier(0.2, 1, 0.3, 1);
 +}
 +
 +.page_loader_mini_out {
-+  animation: pageLoaderMiniOut 220ms cubic-bezier(0.4, 0, 1, 1);
++  animation: pageLoaderMiniOut 100ms cubic-bezier(0.4, 0, 1, 1);
 +}
 +
 +@keyframes pageLoaderMainPush {
@@ -2633,7 +2636,7 @@ HcmV?d00001
 
 diff --git a/webroot/index.css b/webroot/index.css
 new file mode 100644
-index 0000000..032ee96
+index 0000000..22b5b40
 --- /dev/null
 +++ b/webroot/index.css
 @@ -0,0 +1,116 @@
@@ -2643,7 +2646,7 @@ index 0000000..032ee96
 +  border-radius: 50%;
 +  width: 3em;
 +  height: 3em;
-+  animation: spin 0.8s linear infinite;
++  animation: spin 0.1s linear infinite;
 +}
 +
 +#loading_screen {
@@ -2708,21 +2711,21 @@ index 0000000..032ee96
 +  align-items: center;
 +  justify-content: center;
 +  border-radius: 50px;
-+  animation: closeNav 0.15s;
++  animation: closeNav 0.1s;
 +}
 +
 +.navicon.show {
 +  width: 65px;
-+  animation: openNav 0.15s;
++  animation: openNav 0.1s;
 +}
 +
-+@media ((min-width: 850px) and (orientation: landscape)), (max-width: 350px) {
++@media (min-width: 0px) {
 +  #navbar {
 +    background-color: var(--desktop-navbar);
-+    transform: scale(0.85);
++    transform: scale(1.2);
 +    left: auto;
 +    right: auto;
-+    margin-bottom: 30px;
++    margin-bottom: 60px;
 +    border-radius: 60px;
 +    padding: 10px 10px;
 +  }
@@ -2744,10 +2747,10 @@ index 0000000..032ee96
 +  .navicon {
 +    background: var(--desktop-navicon);
 +    height: 65px;
-+    animation: closeNavDesktop 0.15s;
++    animation: closeNavDesktop 0.1s;
 +  }
 +  .navicon.show {
-+    animation: openNavDesktop 0.15s;
++    animation: openNavDesktop 0.1s;
 +  }
 +  .nav_dimc {
 +    background: var(--desktop-navbar);
@@ -3078,7 +3081,7 @@ index 0000000..ef908cd
 \ No newline at end of file
 diff --git a/webroot/js/pages/actions/index.css b/webroot/js/pages/actions/index.css
 new file mode 100644
-index 0000000..a176829
+index 0000000..aea9961
 --- /dev/null
 +++ b/webroot/js/pages/actions/index.css
 @@ -0,0 +1,54 @@
@@ -3128,7 +3131,7 @@ index 0000000..a176829
 +    padding: 25px 0 25px 0;
 +    border-radius: 40px;
 +    margin: 0.5em 0 0.5em;
-+    transition: transform 0.15s ease-in-out;
++    transition: transform 0.1s ease-in-out;
 +    background-color: var(--button);
 +    font-size: 18px;
 +  }
@@ -3139,12 +3142,12 @@ index 0000000..a176829
 \ No newline at end of file
 diff --git a/webroot/js/pages/actions/index.html b/webroot/js/pages/actions/index.html
 new file mode 100644
-index 0000000..5956eba
+index 0000000..00a2076
 --- /dev/null
 +++ b/webroot/js/pages/actions/index.html
 @@ -0,0 +1,19 @@
 +<div class="panel">
-+  <div class="header">BreZygisk: {{title}}</div>
++  <div class="header" style="font-size: 30px">BreZygisk: {{title}}</div>
 +
 +  <!-- INFO: Settings card body (monitor) -->
 +  <div class="dimc" style="margin: 0 15px 0 15px; border-radius: 20px;">
@@ -3334,10 +3337,10 @@ index 0000000..7050471
 +}
 diff --git a/webroot/js/pages/home/index.css b/webroot/js/pages/home/index.css
 new file mode 100644
-index 0000000..1496cb0
+index 0000000..c4148d1
 --- /dev/null
 +++ b/webroot/js/pages/home/index.css
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,92 @@
 +.list {
 +  overflow-y: auto;
 +  transition: none;
@@ -3346,14 +3349,98 @@ index 0000000..1496cb0
 +.lock {
 +  color: var(--lock);
 +}
++
++.card_animation {
++  transition: transform 0.05s ease-in-out;
++}
++
++.card_animation:active {
++  transform: scale(96%);
++}
++
++.language_card {
++  background-color: var(--dim-brigther);
++  font-size: 1.2em;
++  padding: 15px;
++  padding-left: 20px;
++  border-radius: 10px;
++  cursor: pointer;
++}
++
++/* INFO: Code shared with actions page */
++.slider {
++  position: absolute;
++  inset: 0;
++  cursor: pointer;
++  background-color: var(--button);
++  transition: 0.1s;
++  border-radius: 34px;
++  border: 2px solid var(--desc);
++  /* border: 2px solid var(--button); */
++}
++
++.slider:before {
++  position: absolute;
++  content: "";
++  height: 23px;
++  width: 23px;
++  left: 4px;
++  bottom: 4px;
++  transition: 0.1s;
++  background-color: var(--desc);
++  border-radius: 50%;
++  transform: scale(0.8);
++}
++
++input:checked + .slider:before {
++  transform: translateX(26px) scale(1);
++}
++
++input:checked + .slider {
++  background-color: var(--button-enabled);
++  transition: 0.1s;
++}
++
++.action_card {
++  display: inline-block;
++  width: 80%;
++  transition: opacity 0.1s;
++}
++
++.action_card_title {
++  font-size: 1.1em;
++  padding-left: 5px;
++  padding-top: 6px;
++  padding-bottom: 2px;
++}
++
++.action_card_description {
++  font-size: 0.9em;
++  padding-left: 5px;
++  padding-bottom: 6px;
++}
++
++.switch {
++  position: relative;
++  display: inline-block;
++  width: 60px;
++  height: 34px;
++  margin-left: 10px;
++}
++
++.switch input {
++  opacity: 0;
++  width: 0;
++  height: 0;
++}
 diff --git a/webroot/js/pages/home/index.html b/webroot/js/pages/home/index.html
 new file mode 100644
-index 0000000..44f3be5
+index 0000000..1e9b1c0
 --- /dev/null
 +++ b/webroot/js/pages/home/index.html
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,63 @@
 +<div class="panel">
-+  <div class="header">BreZygisk</div>
++  <div class="header" style="font-size: 30px">BreZygisk</div>
 +
 +  <!-- INFO: Status card -->
 +  <div id="info_card" class="bright card list">
@@ -3370,44 +3457,49 @@ index 0000000..44f3be5
 +
 +  <!-- INFO: Info card -->
 +  <div class="dim card">
-+    <div class="dimc" style="margin-bottom: 14px;">
-+      <div class="dimc" style="font-size: 0.8em">ROM / Kernel</div>
-+    </div>
-+
 +    <div id="android_version" class="dimc">
-+      <div class="dimc" style="font-size: 17px">{{androidVersion}}</div>
-+      <div class="dimc desc" id="android_version_div" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
++      <div class="dimc" style="font-size: 24px">{{androidVersion}}</div>
++      <div class="dimc desc" id="android_version_div" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
 +    <div id="kernel_version" class="dimc" style="margin-top: 5px;">
-+      <div class="dimc" style="font-size: 17px">{{linuxKernelVersion}}</div>
-+      <div class="dimc desc" id="kernel_version_div" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
-+    </div>
-+
-+    <div class="dimc" style="margin-top: 18px; margin-bottom: 14px;">
-+      <div class="dimc" style="font-size: 0.8em;">Root / ReZygisk</div>
++      <div class="dimc" style="font-size: 24px">{{linuxKernelVersion}}</div>
++      <div class="dimc desc" id="kernel_version_div" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
 +
 +    <div class="dimc content">
-+      <div class="dimc" style="font-size: 17px">{{info.version}}</div>
-+      <div class="dimc desc" id="version_code" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
++      <div class="dimc" style="font-size: 24px">{{info.version}}</div>
++      <div class="dimc desc" id="version_code" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
 +    <div class="dimc content">
-+      <div class="dimc" style="font-size: 17px">{{info.root}}</div>
-+      <div class="dimc desc" id="root_impl" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
-+    </div>
-+
-+    <div id="zygote_class" class="dimc" style="margin-top: 12px; margin-bottom: 14px;">
-+      <div class="dimc" style="font-size: 0.8em">Zygotes</div>
++      <div class="dimc" style="font-size: 24px">{{info.root}}</div>
++      <div class="dimc desc" id="root_impl" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
 +
 +    <div id="zygote32" class="dimc content">
-+      <div class="dimc" style="font-size: 17px">Zygote32</div>
-+      <div class="dimc desc" id="zygote32_status" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
++      <div class="dimc" style="font-size: 24px">Zygote32</div>
++      <div class="dimc desc" id="zygote32_status" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
 +    <div id="zygote64" class="dimc">
-+      <div class="dimc" style="font-size: 17px">Zygote64</div>
-+      <div class="dimc desc" id="zygote64_status" style="font-size: 13px; margin-top: 1px;">{{unknown}}</div>
++      <div class="dimc" style="font-size: 24px">Zygote64</div>
++      <div class="dimc desc" id="zygote64_status" style="font-size: 18px; margin-top: 1px;">{{unknown}}</div>
 +    </div>
++  </div>
++
++	<!-- INFO: Unmount card -->
++	<div class="small_card dimc" style="margin-top: 15px;">
++    <div class="action_card">
++      <div class="dimc content action_card_title">
++        BreZygisk Unmount
++      </div>
++      <div class="dimc desc action_card_description">
++				It will unmount suspicious mounts, if you have SuSFS, disable it
++      </div>
++    </div>
++
++    <label class="switch dimc">
++      <input id="unmount_toggle" type="checkbox">
++      <span class="slider"></span>
++    </label>
 +  </div>
 +</div>
 \ No newline at end of file
@@ -3631,12 +3723,12 @@ index 0000000..722bd4c
 \ No newline at end of file
 diff --git a/webroot/js/pages/modules/index.html b/webroot/js/pages/modules/index.html
 new file mode 100644
-index 0000000..c154dfc
+index 0000000..68b2b64
 --- /dev/null
 +++ b/webroot/js/pages/modules/index.html
 @@ -0,0 +1,10 @@
 +<div class="panel">
-+  <div class="header">BreZygisk: {{title}} </div>
++  <div class="header" style="font-size: 30px">BreZygisk: {{title}} </div>
 +
 +  <div id="modules_list" style="width: 100%; height: fit-content; display: grid;">
 +    <div id="modules_list_not_avaliable" class="not_avaliable">
@@ -3812,10 +3904,10 @@ index 0000000..69a4b5f
 \ No newline at end of file
 diff --git a/webroot/js/pages/pageLoader.js b/webroot/js/pages/pageLoader.js
 new file mode 100644
-index 0000000..9e28497
+index 0000000..0affd5d
 --- /dev/null
 +++ b/webroot/js/pages/pageLoader.js
-@@ -0,0 +1,659 @@
+@@ -0,0 +1,687 @@
 +import { exec, toast } from '../kernelsu.js'
 +
 +import { loadNavbar, setNavbar, whichCurrentPage } from './navbar.js'
@@ -4349,7 +4441,7 @@ index 0000000..9e28497
 +  const navbar = document.getElementById('navbar')
 +  const navbar_support_div = document.getElementById('navbar_support_div')
 +
-+  page_content.style.transition = navbar.style.transition = 'filter 0.3s'
++  page_content.style.transition = navbar.style.transition = 'filter 0.1s'
 +  page_content.style.filter = navbar.style.filter = 'blur(10px)'
 +  /* INFO: Not allow it to interact with the page, just click to close */
 +  page_content.style.pointerEvents = navbar_support_div.style.pointerEvents = 'none'
@@ -4360,9 +4452,9 @@ index 0000000..9e28497
 +    if (isClick) history.back()
 +
 +    const minipage_content = document.getElementById('minipage_content')
-+    minipage_content.style.animation = 'fade-out 0.2s'
++    minipage_content.style.animation = 'fade-out 0.1s'
 +
-+    page_content.style.transition = navbar.style.transition = 'filter 0.2s'
++    page_content.style.transition = navbar.style.transition = 'filter 0.1s'
 +    page_content.style.filter = navbar.style.filter = null
 +    page_content.style.pointerEvents = navbar_support_div.style.pointerEvents = null
 +
@@ -4389,7 +4481,7 @@ index 0000000..9e28497
 +    transform: translate(-50%, -50%);
 +    z-index: 1;
 +    background: none;
-+    animation: fade-in 0.3s;
++    animation: fade-in 0.1s;
 +  `
 +
 +  minipage_content.innerHTML = `
@@ -4475,9 +4567,37 @@ index 0000000..9e28497
 +
 +  await loadPage('home')
 +})
++
++const setIntervalId = setInterval(() => {
++	const toggle = document.getElementById('unmount_toggle')
++
++	if (toggle) {
++		clearInterval(setIntervalId)
++
++		exec("[[ -e '/data/adb/brezygisk/unmount' ]] && echo '1' || echo '0'").then(result => {
++			if (result.errno === 0) {
++				Boolean(Number(result.stdout)) ? (toggle.checked = true) : (toggle.checked = false)
++			}
++		})
++
++		document.addEventListener('change', async event => {
++			if (event.target && event.target.matches('#unmount_toggle')) {
++				const toggle = document.getElementById('unmount_toggle')
++				const enabled = !toggle.checked
++
++				if (enabled) {
++					exec('rm -f /data/adb/brezygisk/unmount')
++				} else {
++					exec('mkdir -p /data/adb/brezygisk')
++					exec('touch /data/adb/brezygisk/unmount')
++				}
++			}
++		})
++	}
++}, 1000)
 diff --git a/webroot/js/pages/settings/index.css b/webroot/js/pages/settings/index.css
 new file mode 100644
-index 0000000..16513ed
+index 0000000..3becf11
 --- /dev/null
 +++ b/webroot/js/pages/settings/index.css
 @@ -0,0 +1,85 @@
@@ -4506,7 +4626,7 @@ index 0000000..16513ed
 +  inset: 0;
 +  cursor: pointer;
 +  background-color: var(--button);
-+  transition: 0.4s;
++  transition: 0.1s;
 +  border-radius: 34px;
 +  border: 2px solid var(--desc);
 +  /* border: 2px solid var(--button); */
@@ -4519,7 +4639,7 @@ index 0000000..16513ed
 +  width: 23px;
 +  left: 4px;
 +  bottom: 4px;
-+  transition: 0.4s;
++  transition: 0.1s;
 +  background-color: var(--desc);
 +  border-radius: 50%;
 +  transform: scale(0.8);
@@ -4531,13 +4651,13 @@ index 0000000..16513ed
 +
 +input:checked + .slider {
 +  background-color: var(--button-enabled);
-+  transition: 0.6s;
++  transition: 0.1s;
 +}
 +
 +.action_card {
 +  display: inline-block;
 +  width: 80%;
-+  transition: opacity 0.5s;
++  transition: opacity 0.1s;
 +}
 +
 +.action_card_title {
@@ -4568,12 +4688,12 @@ index 0000000..16513ed
 +}
 diff --git a/webroot/js/pages/settings/index.html b/webroot/js/pages/settings/index.html
 new file mode 100644
-index 0000000..344e3b6
+index 0000000..e43a2e7
 --- /dev/null
 +++ b/webroot/js/pages/settings/index.html
 @@ -0,0 +1,104 @@
 +<div class="panel">
-+  <div class="header">BreZygisk: {{title}} </div>
++  <div class="header" style="font-size: 30px">BreZygisk: {{title}} </div>
 +
 +  <!-- INFO: Change language -->
 +  <div id="lang_page_toggle" class="small_card dimc card_animation">
